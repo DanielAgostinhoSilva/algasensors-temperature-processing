@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: dev/Dockerfile
+    image: algasensors-temperature-processing:dev
+    env_file:
+      - local.env
+    ports:
+      - "8080:8080"
+      - "5005:5005"
