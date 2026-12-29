@@ -1,3 +1,4 @@
+name: algasensors-temperature-processing
 services:
   app:
     build:
