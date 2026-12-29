@@ -1,7 +1,7 @@
 GRADLEW := ./gradlew
 COMPOSE := docker compose -f dev/docker-compose.yaml
 
-.PHONY: build test clean run docker-build docker-up docker-down docker-restart docker-logs
+.PHONY: build test clean run start docker-build docker-up docker-start docker-down docker-restart docker-logs
 
 # Gera o jar da aplicação (build.gradle.kts -> build/libs), pulando os testes.
 build:
@@ -19,6 +19,10 @@ clean:
 run:
 	$(GRADLEW) bootRun
 
+# Builda o jar (target build) e executa o jar gerado, sem Docker.
+start: build
+	java -jar build/libs/*.jar
+
 # Builda a imagem Docker definida em dev/Dockerfile (stage de build + stage de runtime).
 docker-build:
 	$(COMPOSE) build
@@ -26,6 +30,10 @@ docker-build:
 # Sobe o container da aplicação em background, expondo a porta da app (8080) e a de debug (5005).
 docker-up:
 	$(COMPOSE) up -d
+
+# Builda a imagem (caso tenha mudado) e sobe o container em um único comando.
+docker-start:
+	$(COMPOSE) up --build -d
 
 # Para e remove o container da aplicação.
 docker-down:
