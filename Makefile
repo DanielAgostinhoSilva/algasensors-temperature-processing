@@ -1,5 +1,6 @@
 GRADLEW := ./gradlew
 COMPOSE := docker compose -f dev/docker-compose.yaml
+ENV_FILE := dev/local.env
 
 .PHONY: build test clean run start docker-build docker-up docker-start docker-down docker-restart docker-logs
 
@@ -15,13 +16,15 @@ test:
 clean:
 	$(GRADLEW) clean
 
-# Sobe a aplicação localmente via Gradle (sem Docker), na porta definida em application.yaml.
+# Sobe a aplicação localmente via Gradle (sem Docker). Carrega as variáveis de
+# dev/local.env (ex.: SERVER-PORT), exigidas pelo application.yaml.
 run:
-	$(GRADLEW) bootRun
+	env $$(cat $(ENV_FILE)) $(GRADLEW) bootRun
 
-# Builda o jar (target build) e executa o jar gerado, sem Docker.
+# Builda o jar (target build) e executa o jar gerado, sem Docker, carregando
+# as variáveis de dev/local.env.
 start: build
-	java -jar build/libs/*.jar
+	env $$(cat $(ENV_FILE)) java -jar build/libs/*.jar
 
 # Builda a imagem Docker definida em dev/Dockerfile (stage de build + stage de runtime).
 docker-build:
