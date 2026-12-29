@@ -1,0 +1,24 @@
+server:
+  address: localhost
+  port: 8080
+
+spring:
+  application:
+    name: algasensors-temperature-processing
+  mvc:
+    servlet:
+      path: /${spring.application.name}/api
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
