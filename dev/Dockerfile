@@ -12,10 +12,18 @@ COPY gradle gradle
 COPY build.gradle.kts settings.gradle.kts ./
 RUN chmod +x gradlew
 
-# Agora copia o código-fonte e gera o jar executável (bootJar), pulando os testes
-# para acelerar o build da imagem.
+# Baixa as dependências e o próprio Gradle (via wrapper) antes de copiar o
+# código-fonte. Com --mount=type=cache, o diretório ~/.gradle é reaproveitado
+# entre builds (mesmo quando essa camada é invalidada), evitando rebaixar tudo
+# a cada rebuild — o principal motivo de o build ficar lento.
+RUN --mount=type=cache,target=/root/.gradle \
+    ./gradlew --no-daemon dependencies
+
+# Agora copia o código-fonte e gera o jar executável (bootJar), pulando os
+# testes para acelerar o build da imagem.
 COPY src src
-RUN ./gradlew --no-daemon clean bootJar -x test
+RUN --mount=type=cache,target=/root/.gradle \
+    ./gradlew --no-daemon bootJar -x test
 
 # ---------- Stage 2: runtime ----------
 # Imagem final, menor, só com o jar já compilado (sem o Gradle/código-fonte).
