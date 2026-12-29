@@ -8,7 +8,7 @@ plugins {
 
 group = "br.com.algasensors"
 version = "0.0.1-SNAPSHOT"
-description = "algasensors-temperature-processing"
+description = "ems-algasensors-temperature-processing"
 
 java {
     toolchain {

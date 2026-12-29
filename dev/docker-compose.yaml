@@ -1,4 +1,4 @@
-name: algasensors-temperature-processing
+name: ems-algasensors-temperature-processing
 services:
   app:
     build:
@@ -6,7 +6,7 @@ services:
       # para que o Dockerfile tenha acesso ao gradlew, src/, etc.
       context: ..
       dockerfile: dev/Dockerfile
-    image: algasensors-temperature-processing:dev
+    image: ems-algasensors-temperature-processing:dev
     # Carrega variáveis de ambiente locais (ex.: SERVER-PORT) dentro do container.
     env_file:
       - local.env

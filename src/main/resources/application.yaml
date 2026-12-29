@@ -4,7 +4,7 @@ server:
 
 spring:
   application:
-    name: algasensors-temperature-processing
+    name: ems-algasensors-temperature-processing
   mvc:
     servlet:
       path: /${spring.application.name}/api

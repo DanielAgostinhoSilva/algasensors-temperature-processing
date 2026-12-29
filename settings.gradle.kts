@@ -1,1 +1,1 @@
-rootProject.name = "algasensors-temperature-processing"
+rootProject.name = "ems-algasensors-temperature-processing"
